@@ -1,0 +1,14 @@
+{
+  "name": "heuriome",
+  "description": "Turn human experience into traceable decisions for AI agents.",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "author": "Mohammed Qedama <m@qedama.com>",
+  "license": "Apache-2.0",
+  "engines": {"node": ">=22"},
+  "exports": "./index.mjs",
+  "bin": {"heuriome": "cli.mjs"},
+  "scripts": {"test": "node --test test.mjs", "benchmark": "node benchmark.mjs"},
+  "dependencies": {"ajv": "8.20.0"}
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://qedama.com/agents/heuriome/0.1.0/schema.json",
+  "title": "Heuriome decision record 0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec","id","version","language","authority","author","source","context","interpretation","tradeoff","boundary","checks","recommend"],
+  "properties": {
+    "spec": {"const":"0.1.0"},
+    "id": {"type":"string","pattern":"^[a-z][a-z0-9-]{0,79}$"},
+    "version": {"type":"string","pattern":"^[0-9]+[.][0-9]+[.][0-9]+$"},
+    "language": {"type":"string","pattern":"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"},
+    "authority": {"const":"advice-only"},
+    "author": {"$ref":"#/definitions/text"},
+    "source": {
+      "type":"object","additionalProperties":false,
+      "required":["uri","kind","sha256","scope"],
+      "properties":{
+        "uri":{"type":"string","pattern":"^https://[A-Za-z0-9.-]+/[^\\s]*$"},
+        "kind":{"enum":["experience","project","illustration"]},
+        "sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+        "scope":{"enum":["original-body","localized-project-json","utf8-text"]}
+      }
+    },
+    "context":{"$ref":"#/definitions/text"},
+    "interpretation":{"enum":["author","editorial-inference","illustration"]},
+    "tradeoff":{"$ref":"#/definitions/text"},
+    "boundary":{"$ref":"#/definitions/text"},
+    "checks":{
+      "type":"array","minItems":1,"maxItems":32,
+      "items":{
+        "type":"object","additionalProperties":false,
+        "required":["fact","question","stop"],
+        "properties":{
+          "fact":{"type":"string","pattern":"^[a-z][A-Za-z]{0,63}$"},
+          "question":{"$ref":"#/definitions/text"},
+          "stop":{"$ref":"#/definitions/text"}
+        }
+      }
+    },
+    "recommend":{"$ref":"#/definitions/text"}
+  },
+  "definitions":{"text":{"type":"string","pattern":"\\S","maxLength":8192}}
+}

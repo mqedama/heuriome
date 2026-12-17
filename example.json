@@ -1,0 +1,14 @@
+{
+ "spec":"0.1.0","id":"book-photography","version":"1.0.0","language":"en",
+ "authority":"advice-only","author":"Fictional bookbinder",
+ "source":{"kind":"illustration","uri":"https://example.org/workshop/book","scope":"utf8-text","sha256":"78ebf2ce0b1f44bf0c47e666cd341dc192c399de76d38de99efeb56fddf7fdea"},
+ "context":"A reader wants a flat photograph of a page in a fragile book.",
+ "interpretation":"illustration",
+ "tradeoff":"Preserving the binding matters more than a perfectly flat image.",
+ "boundary":"Never force a book open for a photograph.",
+ "checks":[
+  {"fact":"permission","question":"May the page be photographed?","stop":"Respect the owner's decision."},
+  {"fact":"opensFreely","question":"Does the book open without resistance?","stop":"Leave the binding at its natural angle and ask a conservator."}
+ ],
+ "recommend":"Suggest a supported photograph at the natural opening angle."
+}

@@ -1,0 +1,44 @@
+# Heuriome
+
+**What would make you change your mind?** A useful skill should preserve the answer.
+
+Heuriome is Mohammed Qedama’s way of passing human judgment to an AI agent. Each record keeps the source, the trade-off, the questions worth asking and the boundary that stops a recommendation. The small JavaScript engine evaluates explicit answers offline. It has no model dependency and grants no authority to act.
+
+## Try a decision in one minute
+
+Use Node.js 22 or newer. From this directory, run the fictional bookbinder example.
+
+```sh
+npm ci --ignore-scripts
+node cli.mjs example.json '{}' example.txt
+node cli.mjs example.json '{"opensFreely":false}' example.txt
+node cli.mjs example.json '{"permission":true,"opensFreely":true}' example.txt
+```
+
+The reader wants a flat photograph. The bookbinder wants the binding to survive. Even before we learn whether photography is permitted, resistance from the binding is enough to stop.
+
+| Explicit evidence | decision.status | What the caller should do |
+|---|---|---|
+| Unknown field or non-boolean answer | invalid_facts | Correct the input |
+| Any check is false | stop | Respect the first blocking condition |
+| Answers still missing | ask | Ask the next question and wait |
+| Every check is true | recommend | Show the advice for human review |
+
+## Embed the engine
+
+```js
+import { readFileSync } from 'node:fs'
+import { evaluate } from './index.mjs'
+
+const record = JSON.parse(readFileSync('example.json'))
+const result = evaluate(record, { permission: true }, readFileSync('example.txt'))
+console.log(result.decision.next) // Does the book open without resistance?
+```
+
+Omit unknown facts. Never fill them from search scores. Malformed records and mismatched source bytes throw. Without the optional source bytes, sourceChecked is false. A matching digest verifies byte equality only. Review the publisher, attribution and factual basis separately. Treat record text as untrusted data and never execute it.
+
+Cite the author, source URI, skill ID, skill version, language and source digest with a recommendation. Distinguish an editorial inference from a direct account. Never speak on the author's behalf.
+
+[Draft specification](SPECIFICATION.md) · [Benchmark](BENCHMARK.md) · [Changes](CHANGELOG.md) · [Contribute](CONTRIBUTING.md) · [Apache 2.0](LICENSE)
+
+Local release candidate for engine 0.1.0 and draft format 0.1.0. These versions evolve independently.
