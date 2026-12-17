@@ -41,4 +41,4 @@ Cite the author, source URI, skill ID, skill version, language and source digest
 
 [Draft specification](SPECIFICATION.md) · [Benchmark](BENCHMARK.md) · [Changes](CHANGELOG.md) · [Contribute](CONTRIBUTING.md) · [Apache 2.0](LICENSE)
 
-Local release candidate for engine 0.1.0 and draft format 0.1.0. These versions evolve independently.
+Engine 0.1.0 and draft format 0.1.0. These versions evolve independently.
