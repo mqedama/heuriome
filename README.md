@@ -84,10 +84,13 @@ node cli.mjs export-skill my-decision.json --out ./skills
 node cli.mjs draft-postmortem incident.md --id postmortem-check --author "Your Name" --out draft.json
 
 # Sign and verify with Ed25519 PEM keys
-node cli.mjs sign my-decision.json --privkey key.pem --key-id main --out my-decision.signed.json
+node cli.mjs sign my-decision.json --key key.pem --key-id main --out my-decision.signed.json
 node cli.mjs verify-sig my-decision.signed.json --pubkey pub.pem
+
+# Run an offline local MCP stdio server over your own records directory (zero cloud calls)
+node cli.mjs serve-stdio --dir ./my-decisions
 ```
 
 [Draft specification](SPECIFICATION.md) · [Benchmark](BENCHMARK.md) · [Changes](CHANGELOG.md) · [Contribute](CONTRIBUTING.md) · [Apache 2.0](LICENSE)
 
-Engine 0.3.0 with draft formats 0.1.0 and 0.2.0. These versions evolve independently.
+Engine 0.3.1 with draft formats 0.1.0 and 0.2.0. These versions evolve independently.

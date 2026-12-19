@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto'
 import {join,dirname} from 'node:path'
 import {verifyRecord,evaluateRecord} from './engine.mjs'
 import {signRecord,verifySignature} from './sign.mjs'
+import {serveStdio} from './stdio-mcp.mjs'
 
 const sha=b=>createHash('sha256').update(b).digest('hex')
 
@@ -292,8 +293,13 @@ try{
   const ok=verifySignature(record,readFileSync(flags.pubkey,'utf8'))
   console.log(JSON.stringify({status:ok?'verified':'invalid',id:record.id,keyId:record.signature?.keyId??null}))
   if(!ok)process.exit(1)
+ }else if(cmd==='serve-stdio'){
+  const dir=flags.dir||pos[0]
+  if(!dir)throw Error('Usage: serve-stdio --dir <records-dir> [--pubkey <pub.pem>]')
+  const publicKeyPem=flags.pubkey?readFileSync(flags.pubkey,'utf8'):undefined
+  serveStdio(dir,{publicKeyPem})
  }else{
-  throw Error('Unknown command. Available: init, validate, decide, test, export-skill, draft-postmortem, sign, verify-sig')
+  throw Error('Unknown command. Available: init, validate, decide, test, export-skill, draft-postmortem, sign, verify-sig, serve-stdio')
  }
 }catch(e){
  console.error(e.message)

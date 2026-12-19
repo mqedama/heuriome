@@ -5,8 +5,8 @@ import {fileURLToPath} from 'node:url'
 import {dirname,join} from 'node:path'
 import {evaluate} from './index.mjs'
 
-const SUBCOMMANDS=new Set(['init','validate','decide','test','export-skill','draft-postmortem','sign','verify-sig'])
-const usage='Usage:\n  heuriome record.json [facts-json] [local-source-file]\n  heuriome <init|validate|decide|test|export-skill|draft-postmortem|sign|verify-sig> [...args]'
+const SUBCOMMANDS=new Set(['init','validate','decide','test','export-skill','draft-postmortem','sign','verify-sig','serve-stdio'])
+const usage='Usage:\n  heuriome record.json [facts-json] [local-source-file]\n  heuriome <init|validate|decide|test|export-skill|draft-postmortem|sign|verify-sig|serve-stdio> [...args]'
 
 const args=process.argv.slice(2)
 const first=args[0]

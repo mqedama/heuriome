@@ -90,6 +90,20 @@ test('CLI authoring subcommands (init, validate, test, export-skill)',()=>{
     assert.equal(exp.status,0,exp.stderr)
     const md=readFileSync(join(skillDir,'sample-check','SKILL.md'),'utf8')
     assert.match(md,/External Engineer/)
+    // Verify offline serve-stdio JSON-RPC server
+    const reqs=[
+      JSON.stringify({jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2025-11-25',clientInfo:{name:'t',version:'1'},capabilities:{}}}),
+      JSON.stringify({jsonrpc:'2.0',id:2,method:'tools/list'}),
+      JSON.stringify({jsonrpc:'2.0',id:3,method:'tools/call',params:{name:'list_records',arguments:{}}}),
+      JSON.stringify({jsonrpc:'2.0',id:4,method:'tools/call',params:{name:'evaluate_decision',arguments:{id:'sample-check',facts:{primaryGuardConfirmed:true}}}})
+    ].join('\n')+'\n'
+    const stdio=spawnSync(process.execPath,['cli.mjs','serve-stdio','--dir',dir],{input:reqs,encoding:'utf8'})
+    assert.equal(stdio.status,0,stdio.stderr)
+    const lines=stdio.stdout.trim().split('\n').map(l=>JSON.parse(l))
+    assert.equal(lines.length,4)
+    assert.equal(lines[1].result.tools.length,3)
+    assert.equal(lines[2].result.structuredContent.count,1)
+    assert.equal(lines[3].result.structuredContent.status,'recommend')
   }finally{
     rmSync(dir,{recursive:true,force:true})
   }

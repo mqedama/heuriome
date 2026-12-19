@@ -2,7 +2,8 @@ import {verify} from './validate.mjs'
 import {decide} from './decide.mjs'
 import {verifyRecord,evaluateRecord} from './engine.mjs'
 import {signRecord,verifySignature} from './sign.mjs'
-export {verify,verifyRecord,evaluateRecord,signRecord,verifySignature}
+import {loadLocalRecords,createStdioHandler,serveStdio} from './stdio-mcp.mjs'
+export {verify,verifyRecord,evaluateRecord,signRecord,verifySignature,loadLocalRecords,createStdioHandler,serveStdio}
 
 // Accept only a JSON object of explicit answers. Unknown answers are omitted.
 export function evaluate(record, facts={}, sourceBytes){

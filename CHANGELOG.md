@@ -1,5 +1,11 @@
 # Changes
 
+## 0.3.1 · 2026-12-19
+
+- Add zero-dependency offline local MCP stdio server (`serve-stdio --dir <dir> [--pubkey <pub.pem>]` via `stdio-mcp.mjs`) exposing read-only `list_records`, `read_record`, and `evaluate_decision` tools for local 0.1.0 and 0.2.0 records.
+- Fix `--key` flag example in `README.md`.
+- Keep `spec 0.1.0`, `spec 0.2.0`, and `bookbinder-v1` benchmark cases unchanged.
+
 ## 0.3.0 · 2026-12-19
 
 - Add backward-compatible draft `spec 0.2.0` (`schema-0.2.0.json`, `validate-0.2.0.mjs`, `decide-0.2.0.mjs`, `engine.mjs`) supporting 4-state evidence (`true` / `false` / `'conflict'` / missing), immutable `guard` output, `scar`, `pivotQuestion`, `clarificationVariables`, `applicability`, `falsifiers`, `valueTensions` and `lineage`.
