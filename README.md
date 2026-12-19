@@ -67,6 +67,27 @@ Omit unknown facts. Never fill them from search scores. Malformed records and mi
 
 Cite the author, source URI, skill ID, skill version, language and source digest with a recommendation. Distinguish an editorial inference from a direct account. Never speak on the author's behalf.
 
+## Author, sign, and export your own record (0.2.0)
+
+Engine `0.3.0` keeps full backward compatibility with `0.1.0` and adds backward-compatible **draft `spec 0.2.0`** (4-state evidence including `'conflict'`, immutable `guard` output, `scar`, `pivotQuestion`, `clarificationVariables`, `applicability.counterexamples`, `falsifiers`, `valueTensions`, `lineage`, and canonical **Ed25519** signatures via Node.js `node:crypto`).
+
+```sh
+# Scaffold a new 0.2.0 record (never overwrites an existing file)
+node cli.mjs init --id my-decision --author "Your Name" --out my-decision.json
+
+# Validate, run exhaustive 4-state truth-table checks, and export an Agent Skill folder
+node cli.mjs validate my-decision.json
+node cli.mjs test my-decision.json
+node cli.mjs export-skill my-decision.json --out ./skills
+
+# Extract a sanitized draft 0.2.0 record from a post-mortem Markdown note
+node cli.mjs draft-postmortem incident.md --id postmortem-check --author "Your Name" --out draft.json
+
+# Sign and verify with Ed25519 PEM keys
+node cli.mjs sign my-decision.json --privkey key.pem --key-id main --out my-decision.signed.json
+node cli.mjs verify-sig my-decision.signed.json --pubkey pub.pem
+```
+
 [Draft specification](SPECIFICATION.md) · [Benchmark](BENCHMARK.md) · [Changes](CHANGELOG.md) · [Contribute](CONTRIBUTING.md) · [Apache 2.0](LICENSE)
 
-Engine 0.2.1 and draft format 0.1.0. These versions evolve independently.
+Engine 0.3.0 with draft formats 0.1.0 and 0.2.0. These versions evolve independently.

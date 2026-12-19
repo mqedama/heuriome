@@ -1,9 +1,14 @@
 import {verify} from './validate.mjs'
 import {decide} from './decide.mjs'
-export {verify}
+import {verifyRecord,evaluateRecord} from './engine.mjs'
+import {signRecord,verifySignature} from './sign.mjs'
+export {verify,verifyRecord,evaluateRecord,signRecord,verifySignature}
 
 // Accept only a JSON object of explicit answers. Unknown answers are omitted.
 export function evaluate(record, facts={}, sourceBytes){
+  if(record && typeof record==='object' && record.spec==='0.2.0'){
+    return evaluateRecord(record,facts,sourceBytes)
+  }
   const r=verify(record,sourceBytes)
   const plain=facts!==null && typeof facts==='object' &&
     [null,Object.prototype].includes(Object.getPrototypeOf(facts)) &&

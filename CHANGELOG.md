@@ -1,5 +1,11 @@
 # Changes
 
+## 0.3.0 · 2026-12-19
+
+- Add backward-compatible draft `spec 0.2.0` (`schema-0.2.0.json`, `validate-0.2.0.mjs`, `decide-0.2.0.mjs`, `engine.mjs`) supporting 4-state evidence (`true` / `false` / `'conflict'` / missing), immutable `guard` output, `scar`, `pivotQuestion`, `clarificationVariables`, `applicability`, `falsifiers`, `valueTensions` and `lineage`.
+- Add zero-dependency canonical `Ed25519` record signing and verification (`sign.mjs`).
+- Add offline authoring CLI subcommands (`init`, `validate`, `decide`, `test`, `export-skill`, `draft-postmortem`, `sign`, `verify-sig`) while keeping the legacy positional CLI form and `spec 0.1.0` (`bookbinder-v1`) 100% compatible.
+
 ## 0.2.1 · 2026-12-19
 
 - Relax `mcp-check.mjs` to verify core read-only tools are present without breaking on future additive read-only tools.
