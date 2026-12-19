@@ -1,5 +1,10 @@
 # Changes
 
+## 0.3.2 · 2026-12-19
+
+- Publish the first live multi-model judgment ablation results (`heuriome-bench v1`, 24 stratified Arabic/English cases × 3 arms across Vertex AI `gemini-3.8-flash`, `gemini-2.5-flash`, and NVIDIA NIM `qwen/qwen4-35b-a3b`) in `BENCHMARK.md`, clearly separated from the deterministic `bookbinder-v1` conformance suite (`model: null`).
+- Keep `spec 0.1.0`, `spec 0.2.0`, `serve-stdio`, and all engine code unchanged.
+
 ## 0.3.1 · 2026-12-19
 
 - Add zero-dependency offline local MCP stdio server (`serve-stdio --dir <dir> [--pubkey <pub.pem>]` via `stdio-mcp.mjs`) exposing read-only `list_records`, `read_record`, and `evaluate_decision` tools for local 0.1.0 and 0.2.0 records.

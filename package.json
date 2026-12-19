@@ -1,7 +1,7 @@
 {
   "name": "heuriome",
   "description": "Turn human experience into traceable decisions for AI agents.",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "type": "module",
   "author": "Mohammed Qedama <m@qedama.com>",
