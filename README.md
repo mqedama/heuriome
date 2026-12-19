@@ -8,7 +8,23 @@ Heuriome is Mohammed Qedama’s way of passing human judgment to an AI agent. Ea
 
 Use [Heuriome on the official MCP Registry](https://registry.modelcontextprotocol.io/?q=com.qedama%2Fheuriome) or add `https://qedama.com/mcp` as a Streamable HTTP server. The public service offers read-only guidance in English and Arabic. It needs no key. Keep personal details, client names and private code out of requests.
 
-With Node.js 22 or later, run `node mcp-check.mjs` to discover the service and verify the four tools. Add `--example` to read a public invoice follow-up skill, fetch its source and check its revision. Both commands contact qedama.com. The offline tests and benchmarks remain independent.
+```sh
+# Claude Code
+claude mcp add --transport http heuriome https://qedama.com/mcp
+
+# Gemini CLI
+gemini mcp add --transport http heuriome https://qedama.com/mcp
+
+# OpenAI Codex CLI
+codex mcp add heuriome --url https://qedama.com/mcp
+
+# OpenCode
+opencode mcp add heuriome --url https://qedama.com/mcp
+```
+
+For **Cursor** (`.cursor/mcp.json`) or **VS Code** (`.vscode/mcp.json`), add a Streamable HTTP server entry pointing to `https://qedama.com/mcp` (see the companion `heuriome-skills` [platform guide](https://github.com/mqedama/heuriome-skills/blob/main/INTEGRATIONS.md) for JSON snippets, Gemini Interactions API and Google ADK examples).
+
+With Node.js 22 or later, run `node mcp-check.mjs` to discover the service and verify the read-only tools. Add `--example` to read a public invoice follow-up skill, fetch its source and check its revision. Both commands contact qedama.com. The offline tests and benchmarks remain independent.
 
 - Use `discover_skill` with a short anonymized goal. Ask for clarification when several skills fit.
 - Use `read_skill` for the procedure and its limits, then `read_source` to check the original account.
@@ -53,4 +69,4 @@ Cite the author, source URI, skill ID, skill version, language and source digest
 
 [Draft specification](SPECIFICATION.md) · [Benchmark](BENCHMARK.md) · [Changes](CHANGELOG.md) · [Contribute](CONTRIBUTING.md) · [Apache 2.0](LICENSE)
 
-Engine 0.1.0 and draft format 0.1.0. These versions evolve independently.
+Engine 0.2.1 and draft format 0.1.0. These versions evolve independently.

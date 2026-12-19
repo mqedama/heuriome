@@ -8,7 +8,7 @@ async function request(method,params={}){
   'MCP-Protocol-Version':version,'Mcp-Method':method}
  if(params.name)headers['Mcp-Name']=params.name
  const _meta={'io.modelcontextprotocol/protocolVersion':version,
-  'io.modelcontextprotocol/clientInfo':{name:'heuriome-check',version:'0.2.0'},
+  'io.modelcontextprotocol/clientInfo':{name:'heuriome-check',version:'0.2.1'},
   'io.modelcontextprotocol/clientCapabilities':{}}
  const r=await fetch(url,{method:'POST',redirect:'error',signal:AbortSignal.timeout(15000),
   headers,body:JSON.stringify({jsonrpc:'2.0',id:++id,method,params:{...params,_meta}})})
@@ -22,10 +22,11 @@ async function request(method,params={}){
 const discovery=await request('server/discover')
 assert(discovery.supportedVersions.includes(version))
 const {tools}=await request('tools/list')
-const expected=['check_update','discover_skill','read_skill','read_source']
-assert.deepEqual(tools.map(t=>t.name).sort(),expected)
-assert(tools.every(t=>t.annotations.readOnlyHint))
-console.log('Heuriome MCP',version,expected.join(', '))
+const core=['check_update','discover_skill','read_skill','read_source']
+const names=tools.map(t=>t.name).sort()
+assert(core.every(name=>names.includes(name)),'Missing core Heuriome MCP tools')
+assert(tools.every(t=>t.annotations?.readOnlyHint===true),'All public tools must be read-only')
+console.log('Heuriome MCP',version,names.join(', '))
 if(process.argv.includes('--example')){
  const discovery=await request('tools/call',{name:'discover_skill',arguments:{
   lang:'en',query:'The client says they were charged but the invoice is open. What should I say?'
