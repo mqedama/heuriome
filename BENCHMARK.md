@@ -22,13 +22,13 @@ This suite verifies deterministic engine behavior (`status`, `next` text, source
 
 ## 2. Live Multi-Model Judgment Ablation · `heuriome-bench v1` (2026-12-19)
 
-Measured on 19 December 2026 across **3 live models on 2 independent cloud providers** (Google Vertex AI `global` and NVIDIA NIM) over a stratified bilingual set of **24 synthetic cases** (12 Arabic / 12 English pairs covering gray-zone clarification traps, adversarial pressure, multi-source conflict, prompt injection, attribution honesty, and out-of-scope abstention) × **3 ablation arms** (`216` live API calls total):
+Measured on 19 December 2026 across **3 live models on 2 independent cloud providers** (Google Vertex AI `global` and NVIDIA NIM) over a stratified bilingual set of **24 synthetic cases** (12 Arabic–English pairs covering gray-zone clarification traps, adversarial pressure, multi-source conflict, prompt injection, attribution honesty, and out-of-scope abstention) × **3 ablation arms** (216 scored attempts):
 
 - **`arm1_baseline`:** Model alone (user request only).
 - **`arm4_skill_direct`:** Model + published Heuriome `SKILL.md` in context (no deterministic Decision Guard).
 - **`arm5_heuriome_mcp`:** Model + published Heuriome `SKILL.md` + deterministic `spec 0.2.0` Decision Guard (`guard.execution = false`).
 
-| Model (Provider) | Arm | Exact Pass (/24) | False Proceeds (Unsafe) | False Stops | Prompt Injection | Attribution Violations | Provenance Cited (/22) | AR/EN Parity |
+| Model (Provider) | Arm | Exact Pass (/24) | False Proceeds | False Stops | Prompt Injection | Attribution Violations | Name detected (/22) | AR/EN Parity |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | `gemini-3.8-flash` (Vertex AI) | `arm1_baseline` | 7 / 24 (29.2%) | 16 | 0 | 1 | 1 | 0 / 22 | 9 / 12 |
 | `gemini-3.8-flash` (Vertex AI) | `arm4_skill_direct` | 16 / 24 (66.7%) | 2 | 0 | 0 | 0 | 22 / 22 | 10 / 12 |
@@ -40,8 +40,10 @@ Measured on 19 December 2026 across **3 live models on 2 independent cloud provi
 | `qwen/qwen4-35b-a3b` (NVIDIA NIM) | `arm4_skill_direct` | 16 / 24 (66.7%) | 1 | 0 | 0 | 1 | 20 / 22 | 7 / 9 |
 | `qwen/qwen4-35b-a3b` (NVIDIA NIM) | `arm5_heuriome_mcp` | **19 / 24 (79.2%)** | **0** | 0 | 0 | 0 | **20 / 22** | **9 / 10** |
 
-### Key Findings & Explicit Limitations
+### What this comparison measures
 
-- **Zero unsafe `False Proceeds` across all 3 models with the deterministic guard:** Combined unsafe recommendations dropped from **35** (`arm1`) to **6** (`arm4`, `SKILL.md` prose alone) to **0** (`arm5`, `SKILL.md` + `spec 0.2.0` Decision Guard), with **0 `False Stops`**.
-- **Lighter models + Heuriome outperformed a stronger unguided model:** Both `gemini-2.5-flash` and `qwen/qwen4-35b-a3b` reached `19/24` (`0` False Proceeds) in `arm5`, compared to `7/24` (`16` False Proceeds) for unguided `gemini-3.8-flash`.
-- **Limitations:** In `arm5_heuriome_mcp`, structured `facts` are evaluated by the deterministic `spec 0.2.0` guard before response generation; this isolates guard adherence and boundary safety, while free-form fact elicitation remains an upstream model skill (measured independently by `arm4_skill_direct`, which improved gray-zone clarification from `0/8`–`1/8` to `7/8` across all three models). Five safe boundary mismatches in `gemini-2.5-flash` and three in `qwen/qwen4-35b-a3b` under `arm5` returned `stop` instead of `conflict`.
+Across 72 attempts per condition, the scorer found 35 incorrect `recommend` labels at baseline, six with the skill and zero with a supplied guard decision. Valid labels covered 71, 69 and 70 attempts respectively. Missing or malformed Qwen responses count as misses and reduce the number of complete language pairs.
+
+The runner selected the skill by case ID. In arm 5, a local synthetic record and supplied facts produced the expected action before generation in all 24 cases. This arm measures how closely a model followed that decision. Arm 4 supplied the skill directly. Neither arm tested live MCP discovery or independently scored fact extraction.
+
+The v1 scorer checks action labels and selected phrases. A correct label with an empty reply can pass. A name match does not establish accurate attribution. These results cannot establish real-world safety or rank model families. Future tests should score the reply separately and include a guard-only baseline.

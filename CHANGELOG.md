@@ -1,5 +1,9 @@
 # Changes
 
+## 0.3.4 · 2026-12-20
+
+- Clarify format coverage and the limits of the five-arm benchmark. The final arm measures compliance with a supplied decision. Decision logic is unchanged.
+
 ## 0.3.3 · 2026-12-20
 
 - Add pre-filled elicitation with mandatory human confirmation (`suggestedFacts` -> `pendingConfirmation` + `humanConfirmationRequired: true`) to `spec 0.2.0` (`decide-0.2.0.mjs` and `engine.mjs`).
