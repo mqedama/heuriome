@@ -1,5 +1,9 @@
 # Changes
 
+## 0.3.5 · 2026-12-20
+
+- Align package lock metadata and point readers to the versioned history. No change to evaluation rules or record formats.
+
 ## 0.3.4 · 2026-12-20
 
 - Clarify format coverage and the limits of the five-arm benchmark. The final arm measures compliance with a supplied decision. Decision logic is unchanged.

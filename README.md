@@ -93,4 +93,4 @@ node cli.mjs serve-stdio --dir ./my-decisions
 
 [Draft specification](SPECIFICATION.md) · [Benchmark](BENCHMARK.md) · [Changes](CHANGELOG.md) · [Contribute](CONTRIBUTING.md) · [Apache 2.0](LICENSE)
 
-Engine 0.3.1 with draft formats 0.1.0 and 0.2.0. These versions evolve independently.
+The [engine version](package.json) and decision record formats evolve independently. See the [versioned release history](https://github.com/mqedama/heuriome/releases).
