@@ -1,5 +1,11 @@
 # Changes
 
+## 0.3.3 · 2026-12-20
+
+- Add pre-filled elicitation with mandatory human confirmation (`suggestedFacts` -> `pendingConfirmation` + `humanConfirmationRequired: true`) to `spec 0.2.0` (`decide-0.2.0.mjs` and `engine.mjs`).
+- Unconfirmed `suggestedFacts` can never trigger `recommend` and never override `stop` or `conflict`, reducing elicitation friction while strictly preserving human-in-the-loop verification.
+- Keep `spec 0.1.0` and `bookbinder-v1` (`12/12`) 100% unchanged.
+
 ## 0.3.2 · 2026-12-19
 
 - Publish the first live multi-model judgment ablation results (`heuriome-bench v1`, 24 stratified Arabic/English cases × 3 arms across Vertex AI `gemini-3.8-flash`, `gemini-2.5-flash`, and NVIDIA NIM `qwen/qwen4-35b-a3b`) in `BENCHMARK.md`, clearly separated from the deterministic `bookbinder-v1` conformance suite (`model: null`).

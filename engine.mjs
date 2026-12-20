@@ -16,9 +16,9 @@ export function verifyRecord(record,{bytes,publicKeyPem}={}){
  throw Error('Unsupported Heuriome spec version: '+String(record.spec))
 }
 
-export function evaluateRecord(record,facts={},{bytes,publicKeyPem}={}){
+export function evaluateRecord(record,facts={},{bytes,publicKeyPem,suggestedFacts}={}){
  const verified=verifyRecord(record,{bytes,publicKeyPem})
- const decision=verified.spec==='0.2.0'?decide02(verified,facts):decide01(verified,facts)
+ const decision=verified.spec==='0.2.0'?decide02(verified,facts,{suggestedFacts}):decide01(verified,facts)
  return {
   spec:verified.spec,
   id:verified.id,
